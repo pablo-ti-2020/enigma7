@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enigma Se…Senão</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f3f3f3;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    .lock {
+      font-size: 60px;
+      color: #c00;
+      margin-bottom: 16px;
+      transition: color 0.3s;
+    }
+    .unlocked {
+      color: #0a0;
+    }
+    pre {
+      text-align: left;
+      background: #fafafa;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 14px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    ul {
+      text-align: left;
+      padding-left: 20px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    ul li {
+      margin: 6px 0;
+    }
+    input {
+      width: 60px;
+      padding: 8px;
+      font-size: 16px;
+      text-align: center;
+      text-transform: uppercase;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-right: 8px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #message {
+      display: none;
+      margin-top: 20px;
+      font-size: 16px;
+      color: #333;
+    }
+    #link {
+      display: none;
+      margin-top: 10px;
+    }
+    #link a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    #link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="lockIcon" class="lock">🔒</div>
+    <h2>Enigma: “se…senão”</h2>
+    <pre>
+Algoritmo "EnigmaSeSenao"
+Var
+    numero: inteiro
+Inicio
+    escreva("Digite um número inteiro: ")
+    leia(numero)
+    
+    // Preencha a condição abaixo para verificar se o número é par
+    se ____________________ então
+        escreva("O número ", numero, " é PAR.")
+    senão
+        escreva("O número ", numero, " é ÍMPAR.")
+    fimSe
+Fimalgoritmo
+    </pre>
+    <ul>
+      <li>A) numero % 2 = 0</li>
+      <li>B) numero mod 2 = 1</li>
+      <li>C) numero // 2 = 0</li>
+      <li>D) numero DIV 2 = 0</li>
+      <li>E) numero MOD 2 = 0</li>
+    </ul>
+    <div>
+      <input type="text" id="codeInput" maxlength="1" placeholder="Letra"/>
+      <button onclick="checkCode()">Desbloquear</button>
+    </div>
+    <p id="message">🎉 Parabéns! Você decifrou o enigma!</p>
+    <div id="link">
+      <p>Próximo enigma: <a href="https://eng-pablo-tec.github.io/enigma8/" target="_blank">Clique aqui</a></p>
+    </div>
+  </div>
+
+  <script>
+    function checkCode() {
+      const user = document.getElementById('codeInput').value.trim().toUpperCase();
+      const icon = document.getElementById('lockIcon');
+      const msg  = document.getElementById('message');
+      const link = document.getElementById('link');
+      // resposta correta: A
+      if (user === 'A') {
+        icon.textContent = '🔓';
+        icon.classList.add('unlocked');
+        setTimeout(() => {
+          msg.style.display = 'block';
+          link.style.display = 'block';
+        }, 300);
+      } else {
+        icon.textContent = '🔒';
+        icon.classList.remove('unlocked');
+        msg.style.display = 'none';
+        link.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
